@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Login – FoodieHub{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-left">
+        <div class="auth-hero">
+            <div class="hero-emoji">🍽️</div>
+            <h1>FoodieHub</h1>
+            <p>Delicious food, delivered fast</p>
+            <div class="hero-tags">
+                <span>🍕 Pizza</span><span>🍔 Burgers</span>
+                <span>🍛 Biryani</span><span>🍝 Pasta</span>
+            </div>
+        </div>
+    </div>
+    <div class="auth-right">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p class="auth-sub">Sign in to your account</p>
+
+            <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+
+            <div class="auth-divider"><span>OR</span></div>
+
+            <form method="POST" action="{{ url_for('send_otp') }}" class="auth-form">
+                <div class="form-group">
+                    <label>Login with OTP</label>
+                    <div class="otp-row">
+                        <input type="email" name="email" placeholder="Enter registered email" required>
+                        <button type="submit" class="btn-otp">Send OTP</button>
+                    </div>
+                </div>
+            </form>
+
+            <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create account →</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}My Orders – FoodieHub{% endblock %}
+
+{% block content %}
+<div class="orders-page">
+    <h2>📦 My Orders</h2>
+
+    {% if orders %}
+    <div class="orders-list">
+        {% for order in orders %}
+        <div class="order-card status-{{ order.status.lower() }}">
+            <div class="order-header">
+                <div>
+                    <span class="order-id">#{{ order.id }}</span>
+                    <span class="order-date">{{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}</span>
+                </div>
+                <span class="order-status {{ order.status.lower() }}">{{ order.status }}</span>
+            </div>
+            <div class="order-items-preview">
+                {% for oi in order.items %}
+                    <span>{{ oi.food_item.name }} ×{{ oi.quantity }}</span>{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </div>
+            <div class="order-footer">
+                <span class="order-total">₹{{ order.total_amount | int }}</span>
+                <span class="order-payment">{{ order.payment_mode }}</span>
+                <a href="{{ url_for('order_detail', order_id=order.id) }}" class="btn-outline small">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div style="font-size:4rem">📭</div>
+        <h3>No orders yet</h3>
+        <p>Start ordering delicious food!</p>
+        <a href="{{ url_for('menu') }}" class="btn-primary">Browse Menu</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

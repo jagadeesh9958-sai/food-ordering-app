@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }} – FoodieHub{% endblock %}
+
+{% block content %}
+<div class="orders-page">
+    <a href="{{ url_for('orders') }}" class="back-link">← Back to Orders</a>
+    <h2>Order #{{ order.id }}</h2>
+
+    <div class="order-detail-grid">
+        <div class="order-detail-left">
+            <div class="detail-card">
+                <h3>Order Status</h3>
+                <div class="status-tracker">
+                    {% set steps = ['Confirmed', 'Preparing', 'Out for Delivery', 'Delivered'] %}
+                    {% set status_map = {'Confirmed': 1, 'Preparing': 2, 'Out for Delivery': 3, 'Delivered': 4} %}
+                    {% set current = status_map.get(order.status, 1) %}
+                    {% for step in steps %}
+                    <div class="status-step {{ 'done' if loop.index <= current else '' }}">
+                        <div class="step-dot"></div>
+                        <span>{{ step }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3>Items Ordered</h3>
+                {% for oi in order.items %}
+                <div class="detail-item">
+                    <span>{{ oi.food_item.image_url }} {{ oi.food_item.name }}</span>
+                    <span>×{{ oi.quantity }}</span>
+                    <span>₹{{ (oi.price * oi.quantity) | int }}</span>
+                </div>
+                {% endfor %}
+                <div class="detail-total">
+                    <strong>Total Paid: ₹{{ order.total_amount | int }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-detail-right">
+            <div class="detail-card">
+                <h3>Delivery Details</h3>
+                <p><strong>Address:</strong><br>{{ order.address }}</p>
+                <p><strong>Payment:</strong> {{ order.payment_mode }}</p>
+                <p><strong>Ordered on:</strong> {{ order.created_at.strftime('%d %b %Y at %I:%M %p') }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

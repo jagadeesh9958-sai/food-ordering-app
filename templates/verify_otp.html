@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Verify OTP – FoodieHub{% endblock %}
+
+{% block content %}
+<div class="auth-page centered">
+    <div class="auth-card otp-card">
+        <div class="otp-icon">📱</div>
+        <h2>Verify Your Identity</h2>
+        <p class="auth-sub">Enter the 6-digit OTP sent to your email</p>
+
+        <form method="POST" action="{{ url_for('verify_otp') }}" class="auth-form">
+            <div class="otp-inputs">
+                <input type="text" maxlength="1" class="otp-digit" autofocus>
+                <input type="text" maxlength="1" class="otp-digit">
+                <input type="text" maxlength="1" class="otp-digit">
+                <input type="text" maxlength="1" class="otp-digit">
+                <input type="text" maxlength="1" class="otp-digit">
+                <input type="text" maxlength="1" class="otp-digit">
+                <input type="hidden" name="otp" id="full-otp">
+            </div>
+            <button type="submit" class="btn-primary" id="verify-btn" disabled>Verify OTP</button>
+        </form>
+
+        <p class="otp-note">⚠️ Development Mode: Check your terminal/console for OTP</p>
+        <p class="auth-switch"><a href="{{ url_for('login') }}">← Back to Login</a></p>
+    </div>
+</div>
+
+<script>
+const digits = document.querySelectorAll('.otp-digit');
+const fullOtp = document.getElementById('full-otp');
+const verifyBtn = document.getElementById('verify-btn');
+
+digits.forEach((input, index) => {
+    input.addEventListener('input', () => {
+        input.value = input.value.replace(/\D/, '');
+        if (input.value && index < 5) digits[index + 1].focus();
+        updateOTP();
+    });
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Backspace' && !input.value && index > 0) {
+            digits[index - 1].focus();
+        }
+    });
+});
+
+function updateOTP() {
+    const otp = [...digits].map(d => d.value).join('');
+    fullOtp.value = otp;
+    verifyBtn.disabled = otp.length < 6;
+    verifyBtn.style.opacity = otp.length < 6 ? '0.5' : '1';
+}
+</script>
+{% endblock %}
